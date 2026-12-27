@@ -1,5 +1,5 @@
-#ifndef MCP40150_H
-#define MCP40150_H
+#ifndef VFB_CTRL_H
+#define VFB_CTRL_H
 
 #include "pico/stdlib.h"
 #include "hardware/spi.h"

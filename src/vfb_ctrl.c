@@ -1,9 +1,10 @@
-#include "mcp40150.h"
+#include "vfb_ctrl.h"
 
-#define MCP_CMD_WRITE_POT0    0x11
-#define MCP_CMD_SHUTDOWN_POT0 0x21
-#define MCP_SLEEP_THRESHOLD   1
-#define MCP_SPI_CLOCK_FREQENCY 10000000
+#define VFB_MCP_SPI                spi0
+#define VFB_MCP_CMD_WRITE          0x11
+#define VFB_MCP_CMD_SHUTDOWN       0x21
+#define VFB_MCP_SLEEP_THRESHOLD    1
+#define VFB_MCP_SPI_CF             10000000
 
 static const uint8_t MCP_VALUE_MAP[100] = {
     0,   27,  49,  67,  83,  96,  108, 118, 127, 135,
@@ -19,22 +20,22 @@ static const uint8_t MCP_VALUE_MAP[100] = {
 };
 
 void pot_write(uint8_t value) {
-    uint8_t buf[2] = {MCP_CMD_WRITE_POT0, MCP_VALUE_MAP[value]};
-    gpio_put(MCP_PIN_CS, 0);
+    uint8_t buf[2] = {VFB_MCP_CMD_WRITE, MCP_VALUE_MAP[value]};
+    gpio_put(VFB_MCP_PIN_CS, 0);
     spi_write_blocking(spi0, buf, 2);
-    gpio_put(MCP_PIN_CS, 1);
+    gpio_put(VFB_MCP_PIN_CS, 1);
 }
 
 void pot_shutdown(void) {
-    uint8_t buf[2] = {MCP_CMD_SHUTDOWN_POT0, 0x00};
-    gpio_put(MCP_PIN_CS, 0);
+    uint8_t buf[2] = {VFB_MCP_CMD_SHUTDOWN, 0x00};
+    gpio_put(VFB_MCP_PIN_CS, 0);
     spi_write_blocking(spi0, buf, 2);
-    gpio_put(MCP_PIN_CS, 1);
+    gpio_put(VFB_MCP_PIN_CS, 1);
 }
 
 void mcp_init(void) {
-    spi_init(spi0, MCP_SPI_CLOCK_FREQENCY);
-    gpio_set_function(MCP_PIN_SCK, GPIO_FUNC_SPI);
-    gpio_set_function(MCP_PIN_TX,  GPIO_FUNC_SPI);
-    gpio_init(MCP_PIN_CS); gpio_set_dir(MCP_PIN_CS, GPIO_OUT); gpio_put(MCP_PIN_CS, 1);
+    spi_init(VFB_MCP_SPI, VFB_MCP_SPI_CF);
+    gpio_set_function(VFB_MCP_PIN_SCK, GPIO_FUNC_SPI);
+    gpio_set_function(VFB_MCP_PIN_TX,  GPIO_FUNC_SPI);
+    gpio_init(VFB_MCP_PIN_CS); gpio_set_dir(VFB_MCP_PIN_CS, GPIO_OUT); gpio_put(VFB_MCP_PIN_CS, 1);
 }

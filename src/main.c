@@ -1,7 +1,7 @@
 #include "pico/stdlib.h"
 #include "display.h"
 #include "encoder.h"
-#include "mcp40150.h"
+#include "vfb_ctrl.h"
 
 uint8_t value = 0;
 
@@ -15,7 +15,7 @@ int main(){
     {
         value = encoder_get_value();
         display_set_number(value);
-        
+
         if (value == 0) pot_shutdown();
         else pot_write(value);
     }
