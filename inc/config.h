@@ -16,6 +16,7 @@
 #define VFB_MCP_PIN_CS  17
 #define VFB_MCP_PIN_SCK 18
 #define VFB_MCP_PIN_TX  19
+#define VFB_PULL_VREF_PIN 28 
 
 #define DSP_ANODES_MASK (1u << DSP_ANODE_1) | (1u << DSP_ANODE_2)
 #define DSP_CATHODES_MASK (1u << DSP_PIN_A) | (1u << DSP_PIN_B) | (1u << DSP_PIN_C) | \
