@@ -38,6 +38,7 @@ add_executable(fan-controller
     src/display.c
     src/encoder.c
 )
+pico_generate_pio_header(fan-controller ${CMAKE_CURRENT_LIST_DIR}/src/quadrature_encoder.pio)
 
 pico_set_program_name(fan-controller "fan-controller")
 pico_set_program_version(fan-controller "0.1")
@@ -48,6 +49,7 @@ pico_enable_stdio_usb(fan-controller 1)
 
 target_link_libraries(fan-controller
     pico_stdlib
+    hardware_pio
 )
 
 target_include_directories(fan-controller PRIVATE
