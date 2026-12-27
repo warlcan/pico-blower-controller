@@ -13,6 +13,10 @@
 
 #define ENC_PIN_BASE 0 // pin a = base, pin b = base + 1
 
+#define MCP_PIN_CS  17
+#define MCP_PIN_SCK 18
+#define MCP_PIN_TX  19 
+
 #define DSP_ANODES_MASK (1u << DSP_ANODE_1) | (1u << DSP_ANODE_2)
 #define DSP_CATHODES_MASK (1u << DSP_PIN_A) | (1u << DSP_PIN_B) | (1u << DSP_PIN_C) | \
                           (1u << DSP_PIN_D) | (1u << DSP_PIN_E) | (1u << DSP_PIN_F) | \
