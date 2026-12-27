@@ -2,7 +2,6 @@
 #define DISPLAY_H
 
 #include "pico/stdlib.h"
-
 #include "config.h"
 
 void display_init(void);
