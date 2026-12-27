@@ -51,6 +51,7 @@ pico_enable_stdio_usb(fan-controller 1)
 target_link_libraries(fan-controller
     pico_stdlib
     hardware_pio
+    hardware_spi
 )
 
 target_include_directories(fan-controller PRIVATE
