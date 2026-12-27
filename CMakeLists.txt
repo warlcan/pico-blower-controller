@@ -37,6 +37,7 @@ add_executable(fan-controller
     src/main.c
     src/display.c
     src/encoder.c
+    src/mcp40150.c
 )
 pico_generate_pio_header(fan-controller ${CMAKE_CURRENT_LIST_DIR}/src/quadrature_encoder.pio)
 
