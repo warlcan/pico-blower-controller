@@ -41,6 +41,6 @@ void display_init(void) {
 }
 
 void display_set_number(uint8_t value) {
-    digit_values[0] = (value / 10) % 10;
+    digit_values[0] = value / 10;
     digit_values[1] = value % 10;
 }
