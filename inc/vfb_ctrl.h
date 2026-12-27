@@ -5,8 +5,9 @@
 #include "hardware/spi.h"
 #include "config.h"
 
-void pot_write(uint8_t value);
-void pot_shutdown(void);
-void mcp_init(void);
+void vfb_ctrl_init(void);
+void vfb_pullup_vref(void);
+void vfb_mcp_shutdown(void);
+void vfb_mcp_write(uint8_t value);
 
 #endif
