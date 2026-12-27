@@ -1,1 +1,40 @@
 #include "mcp40150.h"
+
+#define MCP_CMD_WRITE_POT0    0x11
+#define MCP_CMD_SHUTDOWN_POT0 0x21
+#define MCP_SLEEP_THRESHOLD   1
+#define MCP_SPI_CLOCK_FREQENCY 10000000
+
+static const uint8_t MCP_VALUE_MAP[100] = {
+    0,   27,  49,  67,  83,  96,  108, 118, 127, 135,
+    143, 149, 155, 160, 165, 170, 174, 178, 181, 185,
+    188, 190, 193, 196, 198, 200, 202, 204, 206, 208,
+    210, 211, 213, 214, 216, 217, 218, 219, 221, 222,
+    223, 224, 225, 226, 227, 227, 228, 229, 230, 231,
+    231, 232, 233, 233, 234, 235, 235, 236, 237, 237,
+    238, 238, 239, 239, 240, 240, 241, 241, 241, 242,
+    242, 243, 243, 243, 244, 244, 244, 245, 245, 245,
+    246, 246, 246, 247, 247, 247, 248, 248, 248, 248,
+    249, 249, 249, 249, 250, 251, 252, 253, 254, 255
+};
+
+void pot_write(uint8_t value) {
+    uint8_t buf[2] = {MCP_CMD_WRITE_POT0, MCP_VALUE_MAP[value]};
+    gpio_put(MCP_PIN_CS, 0);
+    spi_write_blocking(spi0, buf, 2);
+    gpio_put(MCP_PIN_CS, 1);
+}
+
+void pot_shutdown(void) {
+    uint8_t buf[2] = {MCP_CMD_SHUTDOWN_POT0, 0x00};
+    gpio_put(MCP_PIN_CS, 0);
+    spi_write_blocking(spi0, buf, 2);
+    gpio_put(MCP_PIN_CS, 1);
+}
+
+void mcp_init(void) {
+    spi_init(spi0, MCP_SPI_CLOCK_FREQENCY);
+    gpio_set_function(MCP_PIN_SCK, GPIO_FUNC_SPI);
+    gpio_set_function(MCP_PIN_TX,  GPIO_FUNC_SPI);
+    gpio_init(MCP_PIN_CS); gpio_set_dir(MCP_PIN_CS, GPIO_OUT); gpio_put(MCP_PIN_CS, 1);
+}
