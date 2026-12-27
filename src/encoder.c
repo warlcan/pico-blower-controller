@@ -1,47 +1,32 @@
 #include "encoder.h"
+#include "quadrature_encoder.pio.h"
 
-volatile int8_t  encoder_value  = 0;
-volatile int8_t  edge_accum     = 0;
-volatile uint8_t last_enc_state = 0;
+static const PIO ENC_PIO = pio0;
+static const uint ENC_SM = 0;
 
-const int8_t enc_states[16] = {
-    0,-1, 1, 0, 
-    1, 0, 0,-1, 
-   -1, 0, 0, 1, 
-    0, 1,-1, 0
-};
+static int32_t last_raw_count = 0;
+static int8_t  encoder_value  = 0;
 
 void encoder_init(void) {
-    gpio_init(ENC_PIN_A); gpio_pull_up(ENC_PIN_A);
-    gpio_init(ENC_PIN_B); gpio_pull_up(ENC_PIN_B);
-
-    gpio_set_irq_enabled_with_callback(ENC_PIN_A, GPIO_IRQ_EDGE_RISE | GPIO_IRQ_EDGE_FALL, true, &encoder_irq_handler);
-    gpio_set_irq_enabled(ENC_PIN_B, GPIO_IRQ_EDGE_RISE | GPIO_IRQ_EDGE_FALL, true);
+    pio_add_program_at_offset(ENC_PIO, &quadrature_encoder_program, 0);
+    quadrature_encoder_program_init(ENC_PIO, ENC_SM, ENC_PIN_BASE, 2000);
+    last_raw_count = quadrature_encoder_get_count(ENC_PIO, ENC_SM);
 }
 
-void encoder_irq_handler(uint gpio, uint32_t event_mask) {
-    (void)gpio; (void)event_mask;
-    uint8_t a = gpio_get(ENC_PIN_A);
-    uint8_t b = gpio_get(ENC_PIN_B);
-    uint8_t state = (a << 1) | b;
-    uint8_t idx = (last_enc_state << 2) | state;
-    int8_t delta = enc_states[idx];
-    last_enc_state = state;
-
-    if (delta == 0) return;
-    edge_accum += delta;
-
-    if (edge_accum >= 4) {
-        if (encoder_value < 99) encoder_value += 1;
-        edge_accum = 0;
-    } else if (edge_accum <= -4) {
-        if (encoder_value > 0) encoder_value -= 1;
-        edge_accum = 0;
-    }
-}
 uint8_t encoder_get_value(void) {
-    int8_t v = encoder_value;
-    if (v < 0)  v = 0;
-    if (v > 99) v = 99;
-    return v;
+    int32_t current_raw = quadrature_encoder_get_count(ENC_PIO, ENC_SM);
+    int32_t diff = last_raw_count - current_raw;
+
+    int32_t clicks = diff / 4;
+
+    if (clicks != 0) {
+        last_raw_count -= clicks * 4;
+
+        int32_t new_val = encoder_value + clicks;
+        if (new_val > 99) new_val = 99;
+        if (new_val < 0)  new_val = 0;
+        encoder_value = (int8_t)new_val;
+    }
+
+    return (uint8_t)encoder_value;
 }
