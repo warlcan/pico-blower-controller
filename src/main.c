@@ -3,7 +3,7 @@
 #include "encoder.h"
 #include "vfb_ctrl.h"
 
-uint8_t value = 1;
+uint8_t value = 0;
 uint8_t last_value = 0xFF;
 
 int main(){

@@ -5,7 +5,7 @@ static const PIO ENC_PIO = pio0;
 static const uint ENC_SM = 0;
 
 static int32_t last_raw_count = 0;
-static int8_t  encoder_value  = 0;
+static int8_t  encoder_value  = 1;
 
 void encoder_init(void) {
     pio_add_program_at_offset(ENC_PIO, &quadrature_encoder_program, 0);
