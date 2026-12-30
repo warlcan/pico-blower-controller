@@ -2,9 +2,9 @@
 
 <img src="docs/fan-controller-front-side.jpg" alt="fan-controller-front-side" width="300">
 
-Fan (blower) speed controller for a 12 V / 3 A blower, built on RP2040.
-Control: rotary encoder. Display: 2-digit 7-segment. Regulation: MCP41050
-digital potentiometer in the XL4015 feedback network.
+RP2040-based speed controller for a 12 V / 3 A blower. Control: rotary encoder.
+Display: 2-digit 7-segment. Regulation: MCP41050 digital potentiometer in the
+XL4015 feedback network.
 
 ## Hardware
 
