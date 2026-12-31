@@ -52,6 +52,7 @@ target_link_libraries(fan-controller
     pico_stdlib
     hardware_pio
     hardware_spi
+    pico_multicore
 )
 
 target_include_directories(fan-controller PRIVATE
