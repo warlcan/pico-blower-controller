@@ -50,6 +50,7 @@ void vfb_mcp_shutdown(void) {
 }
 
 void vfb_mcp_write(uint8_t value) {
+    if (value > 99) value = 99;
     const uint8_t buf[2] = {VFB_MCP_CMD_WRITE, MCP_VALUE_MAP[value]};
     spi_transmit(VFB_MCP_PIN_CS, VFB_MCP_SPI, buf, sizeof(buf));
     gpio_disable_pulls(VFB_PULL_VREF_PIN);
