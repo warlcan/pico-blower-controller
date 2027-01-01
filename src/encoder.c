@@ -5,12 +5,13 @@ static const PIO ENC_PIO = pio0;
 static const uint ENC_SM = 0;
 
 static int32_t last_raw_count = 0;
-static int8_t  encoder_value  = 1;
+static int8_t  encoder_value  = 0;
 
-void encoder_init(void) {
+void encoder_init(uint8_t default_value) {
     pio_add_program_at_offset(ENC_PIO, &quadrature_encoder_program, 0);
     quadrature_encoder_program_init(ENC_PIO, ENC_SM, ENC_PIN_BASE, 2000);
     last_raw_count = quadrature_encoder_get_count(ENC_PIO, ENC_SM);
+    encoder_value = default_value;
 }
 
 uint8_t encoder_get_value(void) {
