@@ -1,6 +1,10 @@
 #include "display.h"
 
-static const uint32_t DISPLAY_PINS_MASK = DSP_ANODES_MASK | DSP_CATHODES_MASK;
+static const uint32_t DSP_ANODES_MASK   = (1u << DSP_ANODE_1) | (1u << DSP_ANODE_2);
+static const uint32_t DSP_CATHODES_MASK = (1u << DSP_PIN_A) | (1u << DSP_PIN_B) | (1u << DSP_PIN_C) | \
+                          (1u << DSP_PIN_D) | (1u << DSP_PIN_E) | (1u << DSP_PIN_F) | \
+                          (1u << DSP_PIN_G);
+static const uint32_t DISPLAY_PINS_MASK   = DSP_ANODES_MASK | DSP_CATHODES_MASK;
 static const uint32_t DIGIT_MASKS_MAP[10] = {
     (1u << DSP_PIN_A) | (1u << DSP_PIN_B) | (1u << DSP_PIN_C) | (1u << DSP_PIN_D) | (1u << DSP_PIN_E) | (1u << DSP_PIN_F),
     (1u << DSP_PIN_B) | (1u << DSP_PIN_C),
@@ -41,6 +45,7 @@ void display_init(void) {
 }
 
 void display_set_number(uint8_t value) {
+    if (value > 99) value = 99;
     digit_values[0] = value / 10;
     digit_values[1] = value % 10;
 }
