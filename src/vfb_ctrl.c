@@ -40,6 +40,8 @@ void vfb_ctrl_init(void) {
 }
 
 void vfb_pullup_vref(void) {
+    const uint8_t buf[2] = {VFB_MCP_CMD_SHUTDOWN, VFB_MCP_DATA_DUMMY};
+    spi_transmit(VFB_MCP_PIN_CS, VFB_MCP_SPI, buf, sizeof(buf));
     gpio_pull_up(VFB_PULL_VREF_PIN);
 }
 
