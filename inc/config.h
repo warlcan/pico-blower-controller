@@ -11,11 +11,12 @@
 #define DSP_PIN_F   9
 #define DSP_PIN_G   11
 
-#define ENC_PIN_BASE 0 // pin a = base, pin b = base + 1
+#define ENC_PIN_BASE    0 // pin a = base, pin b = base + 1
+#define ENCODER_BTN_PIN 27
 
-#define VFB_MCP_PIN_CS  17
-#define VFB_MCP_PIN_SCK 18
-#define VFB_MCP_PIN_TX  19
+#define VFB_MCP_PIN_CS    17
+#define VFB_MCP_PIN_SCK   18
+#define VFB_MCP_PIN_TX    19
 #define VFB_PULL_VREF_PIN 28 
 
 #endif
